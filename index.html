@@ -1,0 +1,75 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>放課後ルートリンク</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#332f52;font-family:"Yu Gothic UI",sans-serif;background:radial-gradient(ellipse at top left,#ffdae7,transparent 60%),linear-gradient(125deg,#fff8ef,#deeaff);min-height:100vh}main{max-width:1320px;margin:auto;padding:2vh 3vw}header,footer,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:clamp(19px,2.3vw,36px);margin:0;letter-spacing:.05em}small{display:block;font:bold 11px sans-serif;letter-spacing:.25em;color:#915379}button,select{font:inherit;font-weight:bold;color:inherit;background:white;border:1px solid #ddd7ef;border-radius:12px;padding:9px 14px;cursor:pointer}button:hover{box-shadow:0 3px 12px #43316b30;transform:translateY(-1px)}section{margin:1.6vh 0;background:#ffffffaf;padding:9px;border-radius:16px}b{padding:6px 13px;border-radius:10px}#msg{flex:1;text-align:center;font-weight:bold}#grid{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);height:max(55vh,calc(100dvh - 225px));gap:clamp(5px,1vw,14px)}#grid button{position:relative;min-width:0;font-size:clamp(12px,1.65vw,27px);padding:18px 3px 12px;box-shadow:0 4px 0 #423d7118;line-height:1.15;overflow-wrap:anywhere}#grid .long{font-size:clamp(11px,1.25vw,21px)}i{position:absolute;left:8px;top:5px;font: bold 11px sans-serif;opacity:.72}.r,.a{background:#bc3860;color:white}.s,.z{background:#2865ae;color:white}.n{background:#e5ded2;color:#574d41}.x{background:#27243f;color:white}.done{outline:3px double currentColor;outline-offset:-6px}button:disabled{cursor:default;transform:none}footer{margin-top:2vh;font-size:14px}#log{flex:1}dialog{border:none;border-radius:20px;color:inherit;width:min(460px,94vw);padding:26px;line-height:1.7}dialog::backdrop{background:#19173399}#go{background:#443965;color:white}input{font:inherit;width:60%;padding:7px}#secret{background:#42385e;color:white}body.spy{background:#ddd4f2}body.spy #secret{background:#b22b51}@media(max-width:750px){main{padding:8px}button,b{padding:6px;font-size:13px}#msg{flex-basis:100%}i{font-size:9px;left:4px}#grid{height:65vh}}
+</style>
+<main><header><h1><small>AFTER SCHOOL　✦　ROUTE LINK</small>放課後ルートリンク</h1><div><button id="music">♫ BGM ON</button> <button id="se">SE ON</button> <button id="help">遊び方</button> <button id="fresh">新しいゲーム</button> <button id="secret">M　配置を見る</button></div></header>
+<section><b class="r" id="red"></b><b class="s" id="blue"></b><span id="msg"></span><button id="action"></button></section>
+<div id="grid"></div><footer><strong id="log"></strong><span>♥ 桜　 ◆ 空　 ○ 日常（中立）　 × BAD END</span></footer></main>
+<dialog id="box"><h2 id="heading"></h2><div id="content"></div><p><button id="back">戻る</button> <button id="go">決定</button></p></dialog>
+<script>
+const $=id=>document.getElementById(id),box=$('box'),names={r:'♥ 桜',s:'◆ 空',n:'○ 日常',x:'× BAD END'},other=t=>t==='r'?'s':'r';
+const packs=[
+'ツインテール ポニーテール 銀髪 黒髪 金髪 赤髪 青髪 ピンク髪 三つ編み おさげ アホ毛 ロングヘア ショートヘア 姫カット サイドテール ぱっつん 縦ロール 八重歯 眼鏡 オッドアイ 猫耳 狐耳 リボン ヘアピン 制服 巫女服 メイド服 白衣 麦わら帽子 浴衣 マフラー カチューシャ ニーソックス ゴスロリ ツンデレ クーデレ ヤンデレ 天然 無口 毒舌 真面目 甘えん坊 ドジっ子 人見知り 泣き虫 世話焼き ボクっ娘 幼なじみ 転校生 先輩 後輩 委員長 生徒会長 お嬢様 妹 姉 双子 隣人 同級生 アイドル 幽霊 魔女 天使 吸血鬼 ロボット 探偵 女神 騎士 妖精 魔法少女',
+'ねこ 犬 うさぎ イルカ 蝶 カラス 月 星 太陽 虹 空 海 砂浜 雪 雨 桜 ひまわり 紅葉 花火 夕焼け 朝霧 流れ星 星空 風鈴 時計 鍵 指輪 傘 手紙 写真 日記 本 絵本 ぬいぐるみ 鈴 羽根 鏡 自転車 電車 バス停 灯台 坂道 島 森 湖 温泉 神社 鳥居 商店街 喫茶店 学園 学生寮 教室 屋上 図書室 保健室 部室 体育館 プール 校門 黒板 放課後 夏休み 修学旅行 文化祭 体育祭 卒業式 入学式 クリスマス 初詣 夏祭り 七夕 誕生日 チョコレート クレープ たい焼き 肉まん カレー お弁当 オムライス 紅茶 コーヒー パフェ 苺 ピアノ バイオリン ギター 軽音部 演劇部 写真部 水泳部 野球 弓道 天文部 文芸部',
+'告白 初恋 片想い 約束 再会 別れ デート 待ち合わせ 相合傘 膝枕 手つなぎ ラブレター 看病 寝坊 遅刻 同居 結婚 夢 記憶喪失 奇跡 運命 魔法 呪い タイムリープ ループ 異世界 平行世界 未来 過去 秘密 契約 願い 選択肢 分岐 共通ルート 個別ルート 隠しキャラ フラグ 好感度 攻略 セーブ ロード 既読スキップ バックログ オートモード 回想 立ち絵 一枚絵 主題歌 挿入歌 サントラ 体験版 初回限定版 ファンディスク 続編 伏線 プロローグ エピローグ トゥルーエンド ハッピーエンド 泣きゲー 萌えゲー 学園もの 幼なじみルート'
+, 'ぬきたし サノバウィッチ 千恋＊万花 喫茶ステラ 天使☆騒々！ ましろ色シンフォニー 蒼の彼方のフォーリズム リトルバスターズ！ CLANNAD AIR Kanon SummerPockets 星空のメモリア 9-nine- はつゆきさくら 大図書館の羊飼い 金色ラブリッチェ WHITEALBUM2 ToHeart2 D.C. 恋と選挙とチョコレート グリザイアの果実 素晴らしき日々 マブラヴ 夜明け前より瑠璃色な さくら、もゆ。 アマガミ Fate/stay_night 月姫 魔法使いの夜 処女はお姉さまに恋して STEINS;GATE CHAOS;HEAD ひぐらしのなく頃に うみねこのなく頃に うたわれるもの ToHeart ときめきメモリアル キミキス ラブプラス Ever17 YU-NO 君が望む永遠 マブラヴ_オルタネイティヴ School_Days SHUFFLE! Canvas2 Gift はぴねす！ つよきす 真剣で私に恋しなさい！ 車輪の国、向日葵の少女 G線上の魔王 CROSS†CHANNEL 沙耶の唄 装甲悪鬼村正 斬魔大聖デモンベイン Dies_irae 戦国ランス 超昂天使エスカレイヤー パルフェ この青空に約束を― もしも明日が晴れならば FORTUNE_ARTERIAL 穢翼のユースティア あいりすミスティリア！ 天神乱漫 のーぶる☆わーくす DRACU-RIOT! 天色＊アイルノーツ RIDDLE_JOKER ハミダシクリエイティブ ワガママハイスペック さくらシュトラッセ 恋がさくころ桜どき いろとりどりのセカイ サクラノ詩 サクラノ刻 さよならを教えて ヘンタイ・プリズン アオナツライン ATRI ネコぱら Rewrite planetarian 智代アフター Angel_Beats! ヘブンバーンズレッド D.C.Ⅱ 月に寄りそう乙女の作法 初恋1/1 ISLAND ひこうき雲の向こう側',
+'九條都 新海天 香坂春風 結城希亜 朝武芳乃 常陸茉子 ムラサメ 綾地寧々 因幡めぐる 在原七海 明日原ユウキ 古河渚 藤林杏 坂上智代 一ノ瀬ことみ 神尾観鈴 月宮あゆ 棗鈴 能美クドリャフカ 鳴瀬しろは 久島鴎 冬馬かずさ 小木曽雪菜 鳶沢みさき 倉科明日香 乾紗凪 瓜生桜乃 セイバー 遠坂凛 間桐桜 イリヤ 衛宮士郎 アーチャー アルクェイド 遠野秋葉 シエル 琥珀 翡翠 蒼崎青子 久遠寺有珠 牧瀬紅莉栖 椎名まゆり 岡部倫太郎 阿万音鈴羽 古手梨花 竜宮レナ 園崎魅音 北条沙都子 羽入 ベアトリーチェ エルルゥ クオン 神岸あかり マルチ 向坂環 柚原このみ 久寿川ささら 藤崎詩織 虹野沙希 高嶺愛花 小早川凛子 姉ヶ崎寧々 森島はるか 絢辻詞 七咲逢 棚町薫 桜井梨穂子 中多紗江 水瀬名雪 川澄舞 沢渡真琴 霧島佳乃 遠野美凪 伊吹風子 岡崎朋也 藤林椋 岡崎汐 棗恭介 神北小毬 三枝葉留佳 来ヶ谷唯湖 西園美魚 朱鷺戸沙耶 神戸小鳥 千里朱音 中津静流 篝 ほしのゆめみ 空門蒼 紬ヴェンダース 立華かなで 仲村ゆり 茅森月歌 朝倉音夢 芳乃さくら 白河ことり 朝倉由夢 朝倉音姫 桂言葉 西園寺世界 伊藤誠 鑑純夏 御剣冥夜 涼宮遙 速瀬水月 芙蓉楓 時雨亜沙 フィーナ 千堂瑛里華 鈴木佳奈 白崎つぐみ 榊由美子 周防天音 松嶋みちる 入巣蒔菜 小嶺幸 有坂真白 市ノ瀬莉佳 瀬名愛理 天羽みう 桜小路ルナ 小倉朝日 沙耶 ランス シィル 花鳥玲愛 千歳佐奈 矢来美羽 エリナ 布良梓 椎葉紬 戸隠憧子 レナ・リヒテナウアー 鞍馬小春 三司あやせ 式部茉優 二条院羽月 明月栞那 四季ナツメ 墨染希 火打谷愛衣 谷風天音 白雪乃愛 和泉妃愛 錦あすみ ショコラ バニラ アトリ',
+'Key ゆずソフト オーガスト ぱれっと まどそふと サガプラネッツ ういんどみる みなとそふと アリスソフト ニトロプラス TYPE-MOON Leaf アクアプラス CIRCUS Navel sprite Frontwing FAVORITE ケロQ 枕 Qruppo 戯画 あかべぇそふとつぅ Purple_software SMEE HOOKSOFT エルフ minori âge light Lass NEKO_WORKs きゃべつそふと クロシェット ねこねこソフト コットンソフト HARUKAZE 07th_Expansion ビジュアルアーツ' ].map(s=>s.split(' ').map(w=>w.replaceAll('_',' ')));
+function shuffle(a){a=[...a];for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let cards,turn,spy,win,clue,left,route,log,round;
+function start(){turn=Math.random()<.5?'r':'s';let keys=shuffle(turn.repeat(9)+other(turn).repeat(8)+'nnnnnnnx');cards=shuffle(packs.flatMap((p,i)=>shuffle(p).slice(0,[5,7,4,4,3,2][i]))).map((w,i)=>({w,k:keys[i],open:false}));spy=false;win=clue='';left=0;round=1;log='最初に両スパイマスターが M で配置を撮影してください';draw()}
+function count(k){return cards.filter(c=>!c.open&&c.k===k).length}
+function draw(){
+document.body.classList.toggle('spy',spy);$('secret').textContent=spy?'M　回答者に戻る':'M　配置を見る';$('secret').disabled=!!win;
+$('red').textContent='♥ 桜　残り '+count('r');$('blue').textContent='◆ 空　残り '+count('s');
+$('msg').textContent=win?names[win]+' の勝利！':spy?'秘密の配置 ｜ 回答者には見せないでください':round+'手目　'+names[turn]+'　'+(clue?'「'+clue+'」 '+(route?'一途':'通常')+'　あと '+left+' 回':'ヒントを出そう');
+let a=$('action');a.hidden=spy||!!(clue&&route&&!win);a.textContent=win?'もう一度':clue?'手番を終える':'ヒントを入力';a.className=turn;
+$('log').textContent=log;
+$('grid').replaceChildren(...cards.map((c,i)=>{let b=document.createElement('button'),show=spy||win||c.open;b.className=(show?c.k:'')+(c.open?' done':'')+(c.w.length>7?' long':'');b.disabled=!!(spy||win||c.open||!clue);let tag=document.createElement('i');tag.textContent=String(i+1).padStart(2,'0')+(show?' '+names[c.k]:'')+(c.open?' ✓':'');b.append(tag,c.w);b.onclick=()=>ask('「'+c.w+'」で回答？','確定するとカードを公開します。','回答する',()=>pick(c));return b}))
+}
+function next(){turn=other(turn);round++;clue='';left=0}
+function pick(c){let own=c.k===turn;c.open=true;left--;log=names[turn]+' → '+c.w+'　'+names[c.k];if(c.k==='x')win=other(turn);else if(!count(c.k)&&c.k!=='n')win=c.k;else if(c.k!==turn||!left){if(route&&!left&&c.k===turn){clue='';round++;log+='　全問正解！ 追加の手番';}else next()}effect(c.k==='x'?'bad':win?'win':own?'yes':c.k==='n'?'neutral':'miss');draw()}
+function ask(title,html,label,fn){$('heading').textContent=title;$('content').innerHTML=html;$('go').textContent=label;$('back').hidden=!fn;$('go').onclick=()=>{if(!fn||fn()!==false)box.close()};box.showModal()}
+$('back').onclick=()=>box.close();
+$('fresh').onclick=()=>ask('新しいゲーム','現在の盤面を終了して配り直します。','配り直す',start);
+$('action').onclick=()=>win?start():clue?ask('手番を終える？','次のチームに交代します。','交代',()=>{next();draw()}):ask(names[turn]+' のヒント','<input id="word" placeholder="例　水" autofocus> <select id="num">'+Array.from({length:count(turn)},(_,i)=>'<option>'+(i+1)+'</option>').join('')+'</select> 枚<p><select id="mode"><option>通常ルート</option><option>一途ルート</option></select></p>一途は2枚以上。全問正解で連続手番、途中終了はできません。<div id="err" style="color:crimson"></div>','回答開始',()=>{let w=$('word').value.trim(),n=+$('num').value,r=$('mode').selectedIndex;if(!w||/[\s、,・]/.test(w)||cards.some(c=>c.w===w)||w.includes("、")||r&&n<2){$('err').textContent='盤面にない1語を入力し、一途なら2枚以上を選んでください。';return false}effect('begin');clue=w+'・'+n;route=r;left=n;draw()});
+function toggle(){if(win||box.open)return;if(spy){spy=false;draw()}else ask('スパイマスター専用','回答者が画面を見ていないことを確認してください。撮影後は M で戻ります。','配置を表示',()=>{spy=true;draw()})}
+$('secret').onclick=toggle;document.addEventListener('keydown',e=>{if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.code==='KeyM')toggle()});
+$('help').onclick=()=>ask('放課後ルートリンク','音楽は最初のクリックで始まります。BGMとSEは個別に切り替えられます。<p>各チームでスパイマスターを1人決めます。回答者は目を閉じ、マスター2人は M で配置を表示して撮影。再度 M で戻します。<p>先攻はランダムで9枚、後攻は8枚。マスターは盤面の語を使わず、ヒント1語と枚数を伝えます。回答者は相談して1枚ずつ選びます。</p>通常は指定枚数まで自由に終了可能。一途は2枚以上で途中終了不可、全問正解ならもう一度ヒントを出せます。<p>日常か相手の札で交代。相手の札も相手の得点になります。先に自分の札を全部開けば勝ち。BAD END は即負けです。</p>','閉じる');
+
+let ctx,bus,beat=0,when=0,music=true,se=true;
+function note(m,t,d,v,target,type='sine'){
+ const osc=ctx.createOscillator(),env=ctx.createGain();
+ osc.type=type;osc.frequency.value=440*2**((m-69)/12);
+ env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(v,t+.018);env.gain.exponentialRampToValueAtTime(.0001,t+d);
+ osc.connect(env).connect(target);osc.start(t);osc.stop(t+d+.02)
+}
+const chords=[[53,60,64,69],[55,62,65,71],[52,59,62,67],[57,64,67,72],[50,57,60,65],[55,62,65,69],[48,55,59,64],[48,55,60,64]];
+const tune=[[76,0,74,72,0,69,72,0],[71,0,74,0,79,0,77,0],[76,0,71,0,67,0,71,74],[72,0,0,0,0,69,71,72],[74,0,77,0,76,0,72,0],[71,0,67,69,71,0,74,0],[72,0,0,67,64,0,67,0],[72,0,0,0,0,0,0,0]];
+function play(){
+ if(!music||ctx.state!=='running')return;
+ when=Math.max(when,ctx.currentTime);
+ while(when<ctx.currentTime+.2){
+ let i=beat%8,j=Math.floor(beat/8)%8,c=chords[j],m=tune[j][i];
+ if(i%4===0)note(c[0]-12,when,1.4,.064,bus);
+ note(c[[0,1,2,3,1,2,3,2][i]],when,.88,.034,bus);
+ if(m){note(m,when,1.1,.044,bus,'triangle');note(m+12,when,.35,.009,bus)}
+ beat++;when+=.32
+ }
+}
+function unlock(){
+ if(!window.AudioContext)return;
+ if(!ctx){ctx=new AudioContext();bus=ctx.createGain();bus.connect(ctx.destination);setInterval(play,80)}
+ if(ctx.state==='suspended')ctx.resume();play()
+}
+document.addEventListener('click',unlock,true);
+function effect(k){
+ if(!ctx||!se)return;
+ let seq={begin:[67,72],yes:[72,76,79],neutral:[62,57],miss:[69,65,60],bad:[55,49,43,36],win:[72,76,79,84,79,84]}[k];
+ seq.forEach((m,i)=>note(m,ctx.currentTime+i*.12,.65,.12,ctx.destination,'triangle'))
+}
+$('music').onclick=()=>{music=!music;if(bus)bus.gain.setTargetAtTime(+music,ctx.currentTime,.03);$('music').textContent='♫ BGM '+(music?'ON':'OFF')};
+$('se').onclick=()=>{se=!se;$('se').textContent='SE '+(se?'ON':'OFF');if(se)effect('begin')};
+start()
+</script></html>
+
